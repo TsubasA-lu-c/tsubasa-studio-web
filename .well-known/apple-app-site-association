@@ -1,0 +1,17 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": [
+          "VZ2U37HN96.com.tsubasa.studio.phototodo"
+        ],
+        "components": [
+          {
+            "/": "/phototodo/join",
+            "comment": "写真でToDoの家族の招待"
+          }
+        ]
+      }
+    ]
+  }
+}
