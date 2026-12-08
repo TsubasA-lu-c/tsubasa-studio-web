@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#1c1c1c">
+  <meta name="robots" content="noindex">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="写真でToDoの、家族と共有するラベルへの招待です。">
+  <title>家族の招待 - 写真でToDo</title>
+  <style>
+    :root{--bg:#f6f6f3;--paper:#ffffff;--ink:#2b2b2e;--muted:#5f5f64;--line:#e4e2dc;--accent:#d6352a;--accent-dark:#b42a20;--dark:#2b2b2e}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:linear-gradient(rgba(255,255,255,.25),rgba(255,255,255,.25)),repeating-linear-gradient(0deg,transparent 0 31px,rgba(117,65,37,.025) 31px 32px),var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue","Hiragino Sans","Yu Gothic",sans-serif;line-height:1.75}.wrap{width:min(980px,calc(100% - 40px));margin:auto}a{color:inherit}.header{position:sticky;top:0;z-index:20;height:74px;display:flex;align-items:center;background:rgba(247,242,232,.86);backdrop-filter:blur(16px);border-bottom:1px solid rgba(227,216,200,.8)}.nav{display:flex;align-items:center;justify-content:space-between}.brand{font-size:14px;font-weight:850;letter-spacing:.08em;text-decoration:none}.back{font-size:13px;color:var(--muted);text-decoration:none}.hero{padding:42px 0 28px}.hero-card{position:relative;overflow:hidden;padding:46px;border-radius:34px;background:linear-gradient(140deg,#1c1c1c,#8f2a22);color:#fff;box-shadow:0 26px 64px rgba(33,27,24,.18)}.hero-card:before,.hero-card:after{content:"";position:absolute;border:1px solid rgba(240,226,207,.16);transform:rotate(45deg)}.hero-card:before{width:260px;height:260px;right:-90px;top:-110px}.hero-card:after{width:120px;height:120px;right:105px;bottom:-70px}.kicker{font-size:11px;font-weight:900;letter-spacing:.16em;color:#f2c14e}.hero h1{margin:14px 0 10px;font-size:clamp(38px,6vw,64px);line-height:1.08;letter-spacing:-.055em}.hero p{margin:0;max-width:600px;color:rgba(255,255,255,.7);font-size:16px}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}.actions a,.actions span{padding:13px 16px;border-radius:14px;text-decoration:none;font-weight:800;font-size:14px}.primary{background:#fff;color:var(--dark)}.secondary{border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06)}.pending{color:rgba(255,255,255,.8);border:1px dashed rgba(255,255,255,.2)}main{padding:32px 0 90px}.grid{display:grid;gap:16px}.card{padding:28px;border:1px solid var(--line);border-radius:28px;background:var(--paper);box-shadow:0 12px 30px rgba(33,27,24,.04)}.card h2{margin:0 0 12px;font-size:24px;letter-spacing:-.035em}.card p{margin:0;color:var(--muted);font-size:14px}.contact{display:flex;align-items:center;justify-content:space-between;gap:18px}.mail{font-weight:850;text-decoration:none;color:var(--accent-dark)}.faq{display:grid;gap:10px}details{border:1px solid var(--line);border-radius:20px;background:#faf3f1;overflow:hidden}summary{list-style:none;cursor:pointer;padding:18px 48px 18px 18px;font-weight:800;position:relative}summary::-webkit-details-marker{display:none}summary:after{content:"＋";position:absolute;right:18px;top:17px;color:var(--accent);font-size:20px;transition:transform .2s ease}details[open] summary:after{transform:rotate(45deg)}details p{padding:0 18px 18px}.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}.small-card{padding:24px;border-radius:26px;border:1px solid var(--line);background:var(--paper)}.small-card h3{margin:0 0 8px;font-size:18px}.small-card p{margin:0;color:var(--muted);font-size:14px}.small-card a{font-weight:800;color:var(--accent-dark);text-decoration:none}.app-id{margin-top:9px!important;font-size:12px!important;color:#94877c!important}.footer{padding:0 0 44px;text-align:center;color:var(--muted);font-size:12px}.reveal{opacity:0;transform:translateY(20px);transition:.6s ease}.reveal.show{opacity:1;transform:none}@media(max-width:700px){.wrap{width:min(100% - 32px,560px)}.hero-card{padding:30px;border-radius:28px}.contact,.two{grid-template-columns:1fr;display:grid}.header{height:68px}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}}
+    .open{display:block;width:100%;margin-top:22px;padding:16px;border:0;border-radius:16px;background:#fff;color:var(--dark);font:inherit;font-size:17px;font-weight:850;text-align:center;text-decoration:none}.open[aria-disabled=true]{opacity:.45;pointer-events:none}.copy{margin-top:12px;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:#fff;font:inherit;font-weight:800;font-size:14px;cursor:pointer}.steps{margin:0;padding-left:1.3em;color:var(--muted);font-size:14px}.steps li+li{margin-top:6px}.note{margin-top:10px!important;font-size:13px!important}
+  </style>
+</head>
+<body>
+  <header class="header"><nav class="wrap nav"><a class="brand" href="../index.html">TSUBASA STUDIO</a><a class="back" href="support">サポート</a></nav></header>
+  <section class="hero"><div class="wrap"><div class="hero-card"><span class="kicker">PHOTO TODO / INVITATION</span><h1>家族の招待</h1><p id="summary">写真でToDoで、家族と一緒に使うラベルへの招待です。</p><a class="open" id="open" href="#" aria-disabled="true">写真でToDoで開く</a></div></div></section>
+  <main class="wrap"><div class="grid">
+    <section class="card"><h2>開けないとき</h2><ol class="steps">
+      <li>LINE などのアプリの中で開いているときは、右上のメニューから「ブラウザで開く」を選んで、もう一度押してください。</li>
+      <li>それでも開けないときは、このページのリンクをコピーして、写真でToDoの「設定」→「招待リンクで参加」に貼ってください。</li>
+    </ol><button class="copy" id="copy" type="button">このページのリンクをコピー</button><p class="note" id="copied" hidden>コピーしました</p></section>
+    <section class="card"><h2>アプリをまだ入れていないとき</h2><p>App Store で「写真でToDo」を入れてから、もう一度このページを開いて「写真でToDoで開く」を押してください。参加は無料です。</p><p class="note"><a class="mail" href="https://apps.apple.com/jp/app/id6843620040">App Store で見る →</a></p></section>
+    <section class="small-card"><h3>この招待について</h3><p>招待の中身はこのページのリンクの「#」より後ろにあり、このサイトには送られません。参加すると、招いた方の iCloud にあるそのラベルのプリントが、あなたの iPhone にも出ます。</p></section>
+  </div></main>
+  <footer class="footer">© Tsubasa Studio</footer>
+  <script>
+    (function(){
+      var ids=location.hash.slice(1).split('.').filter(function(id){return /^[A-Za-z0-9_-]{1,200}$/.test(id)});
+      var open=document.getElementById('open');
+      if(ids.length){
+        open.href='com.tsubasa.studio.phototodo://join#'+ids.join('.');
+        open.removeAttribute('aria-disabled');
+        if(ids.length>1)document.getElementById('summary').textContent='写真でToDoで、家族と一緒に使う'+ids.length+'つのラベルへの招待です。';
+        // 開いたらすぐアプリを呼び出す（LINE などの中のブラウザでも）。開かなかったときはボタンと案内が残る。
+        setTimeout(function(){location.href=open.href},300);
+      }else{
+        document.getElementById('summary').textContent='招待のリンクが途中で切れているようです。届いたリンクを、もう一度まるごと開いてください。';
+      }
+      document.getElementById('copy').addEventListener('click',function(){
+        var done=function(){document.getElementById('copied').hidden=false};
+        if(navigator.clipboard){navigator.clipboard.writeText(location.href).then(done)}else{prompt('このリンクをコピーしてください',location.href)}
+      });
+    })();
+  </script>
+</body>
+</html>
