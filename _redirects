@@ -1,5 +1,7 @@
-/support        /chikenote/support   301
-/support.html   /chikenote/support   301
+/support       /   302
+/support.html  /   302
+/chikenote/*   /   302
+/chikenote     /   302
 /okataduke/*   /   302
 /okataduke     /   302
 /daitai-nenpyo/*   /ashiato-nenpyo/:splat   301

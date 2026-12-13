@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="学校や職場のプリントを撮ってToDoに。プリントの中の文字で検索して、見たいところを大きく読めるiPhoneアプリです。">
+<meta name="theme-color" content="#faf9f5">
+<title>写真でToDo - プリントを文字で探す - Tsubasa Studio</title>
+<link rel="icon" href="assets/icon.webp">
+<style>
+:root{
+  --paper:#faf9f5;
+  --ink:#191e38;
+  --muted:#505368;
+  --blue:#214bd7;
+  --line:#dcdcd9;
+  --yellow:#ffe15a;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:94px}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue","Hiragino Sans","Yu Gothic",sans-serif;line-height:1.8}
+a{color:inherit;text-decoration:none}
+a:focus-visible,button:focus-visible,.gallery:focus-visible{outline:3px solid var(--blue);outline-offset:4px}
+img{display:block;width:100%;height:auto}
+h1,h2,h3,p,figure{margin:0}
+.wrap{width:min(1152px,calc(100% - 72px));margin-inline:auto}
+header{position:sticky;top:0;z-index:5;background:rgba(250,249,245,.94);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+nav{display:flex;align-items:center;height:74px;gap:24px;font-size:13px;font-weight:700}
+.brand{margin-right:auto;font-size:14px;letter-spacing:.08em;font-weight:850}
+nav a:hover,footer a:hover,.jump:hover{color:var(--blue)}
+.hero{display:grid;grid-template-columns:1.05fr 1fr;gap:4%;align-items:center;padding-block:clamp(50px,7vw,92px)}
+.app{display:flex;align-items:center;gap:14px;margin-bottom:32px}
+.app img{width:64px;border-radius:23%;box-shadow:0 3px 10px #191e3814}
+.app strong{font-size:21px;font-weight:850;line-height:1.4;display:block}
+.app small{color:var(--muted);font-weight:650;font-size:12px}
+h1{font-size:clamp(32px,4.45vw,56px);line-height:1.4;letter-spacing:-.025em;font-weight:750}
+h1 span{position:relative}
+h1 svg{position:absolute;left:-12%;top:-6%;width:122%;height:119%;pointer-events:none}
+.lead{font-size:clamp(16px,1.46vw,18px);line-height:1.95;max-width:27em;margin-top:26px;color:var(--muted)}
+.actions{display:flex;align-items:center;flex-wrap:wrap;gap:26px;margin-top:34px;font-weight:750;font-size:15px}
+.store{display:inline-flex;align-items:center;gap:18px;background:var(--ink);color:white;border-radius:15px;padding:14px 22px;transition:background .2s}
+.store:hover{background:var(--blue)}
+.jump{display:inline-flex;gap:10px;align-items:center;padding-block:10px}
+.stage{background:radial-gradient(#151e431c 1px,transparent 1.2px) 0 0 / 10px 10px,var(--yellow);border:2px solid var(--ink);border-radius:8%;position:relative;aspect-ratio:1/1.18;box-shadow:5px 6px 0 var(--ink)}
+.phone{position:absolute;width:46%;border-radius:13% / 6%;border:4px solid var(--ink);box-shadow:0 15px 22px #1a1f3a36;overflow:hidden;background:var(--ink)}
+.home{left:8%;top:6%;transform:rotate(-7deg)}
+.search{right:9%;bottom:5%;transform:rotate(7deg)}
+.spark{position:absolute;top:4%;right:9%;width:15%;height:auto}
+#screens{border-block:1px solid var(--line);background:white;padding-block:clamp(54px,7vw,90px)}
+.section-head{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:30px}
+.kicker{display:block;color:var(--blue);font-size:11px;font-weight:850;letter-spacing:.16em}
+h2{font-size:clamp(27px,3.2vw,40px);line-height:1.4;letter-spacing:-.04em;margin-top:5px}
+.controls{display:flex;gap:10px}
+.controls[hidden]{display:none}
+button{width:48px;height:48px;border:1.5px solid var(--ink);color:var(--ink);border-radius:50%;background:white;cursor:pointer;font-size:21px}
+button:hover:enabled{background:var(--yellow)}
+button:disabled{opacity:.3;cursor:default}
+.gallery{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 48px)/3);gap:24px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:thin;padding-bottom:24px}
+figure{scroll-snap-align:start;display:flex;flex-direction:column;gap:20px;min-width:0}
+figcaption{flex:1}
+h3{font-size:19px;line-height:1.5;margin-bottom:8px;letter-spacing:-.02em}
+figcaption p,.help p{color:var(--muted);font-size:15px}
+figure img{border:1px solid var(--line);border-radius:9% / 4.2%}
+.help{display:flex;justify-content:space-between;gap:32px;align-items:center;padding-block:clamp(44px,7vw,90px)}
+.help p{margin-top:10px}
+.help a{display:flex;gap:24px;padding-block:12px;justify-content:space-between;align-items:center;border-bottom:1px solid var(--ink);font-weight:750;flex:none}
+.help a:hover{color:var(--blue)}
+footer{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding:24px 0 44px;color:var(--muted);font-size:13px;border-top:1px solid var(--line)}
+@media(max-width:960px){
+  .wrap{width:calc(100% - 48px)}
+  .hero{grid-template-columns:1fr 1fr}
+  .app{margin-bottom:18px}
+  .app img{width:52px}
+  .actions{gap:16px;margin-top:20px;font-size:14px}
+  .store{padding:12px 16px;gap:8px}
+  .lead{margin-top:16px}
+  .gallery{grid-auto-columns:calc((100% - 24px)/2)}
+}
+@media(max-width:740px){
+  .wrap{width:min(520px,calc(100% - 40px))}
+  nav{height:64px;gap:16px}
+  nav a[href="#screens"]{display:none}
+  .hero{grid-template-columns:1fr;gap:40px;padding-block:40px 58px}
+  h1{font-size:clamp(28px,8.6vw,48px)}
+  .stage{margin-right:5px}
+  .phone{border-width:3px}
+  #screens .wrap{max-width:380px}
+  .gallery{grid-auto-columns:100%;gap:18px}
+  .section-head{margin-bottom:22px}
+  .help{display:block}
+  .help a{margin-top:12px}
+  footer{gap:10px}
+}
+@media(prefers-reduced-motion:reduce){
+  html,.gallery{scroll-behavior:auto}
+  .store{transition:none}
+}
+</style>
+</head>
+<body>
+<header>
+  <nav class="wrap">
+    <a class="brand" href="../index.html">TSUBASA STUDIO</a>
+    <a href="#screens">主な画面</a>
+    <a href="support.html">サポート</a>
+  </nav>
+</header>
+<main>
+  <section class="hero wrap">
+    <div>
+      <div class="app">
+        <img src="assets/icon.webp" alt="" width="256" height="256">
+        <div><strong>写真でToDo</strong><small>iPhoneアプリ</small></div>
+      </div>
+      <h1>撮るだけでToDoに。<br>「<span>持ち物<svg aria-hidden="true" viewBox="0 0 200 88" fill="none" preserveAspectRatio="none"><path d="M153 6C114 0 33 6 11 29C-15 57 31 84 101 82S197 66 196 41C195 17 162 5 103 11" stroke="#de382d" stroke-width="4" stroke-linecap="round"/></svg></span>」で探せる。</h1>
+      <p class="lead">学校や職場のプリントを撮って、用事が済むまでToDoに。「持ち物」と入力すると、その部分が大きく表示されます。</p>
+      <div class="actions">
+        <a class="store" href="https://apps.apple.com/jp/app/id6843620040">App Storeで見る <span aria-hidden="true">↗</span></a>
+        <a class="jump" href="#screens">主な画面 <span aria-hidden="true">↓</span></a>
+      </div>
+    </div>
+    <div class="stage" aria-hidden="true">
+      <img class="phone home" src="assets/screenshots/02-home.webp" width="792" height="1721" alt="">
+      <img class="phone search" src="assets/screenshots/01-search.webp" width="792" height="1721" alt="">
+      <svg class="spark" viewBox="0 0 92 86" stroke="#191e38" stroke-width="3" stroke-linejoin="round">
+        <path fill="#fff" d="M42 4Q45 35 77 41Q45 44 42 78Q37 45 7 41Q38 35 42 4Z"/>
+        <path fill="#57e7fb" d="M75 1Q77 15 90 17Q77 19 75 33Q73 19 60 17Q73 15 75 1Z"/>
+      </svg>
+    </div>
+  </section>
+  <section id="screens">
+    <div class="wrap">
+      <div class="section-head">
+        <div><span class="kicker">SCREENS</span><h2>主な画面</h2></div>
+        <div class="controls" hidden>
+          <button type="button" aria-label="前の画面" aria-controls="gallery" disabled>←</button>
+          <button type="button" aria-label="次の画面" aria-controls="gallery">→</button>
+        </div>
+      </div>
+      <div class="gallery" id="gallery" role="region" aria-label="写真でToDoの画面一覧" tabindex="0">
+        <figure>
+          <figcaption><h3>プリントの中を検索</h3><p>写真の中の文字をiPhoneで読み取ります。ひらがなで入力しても、漢字で書かれた言葉を探せます。</p></figcaption>
+          <img src="assets/screenshots/01-search.webp" width="792" height="1721" loading="lazy" alt="「持ち物」を含む部分をプリントごとに切り抜いた検索結果">
+        </figure>
+        <figure>
+          <figcaption><h3>期限の近い順に一覧</h3><p>書類をスキャンしたり、写真やスクリーンショットを選んだりするだけで、ホームにToDoが並びます。</p></figcaption>
+          <img src="assets/screenshots/02-home.webp" width="792" height="1721" loading="lazy" alt="期限切れ、今日・明日まで、この1週間に分けたToDo一覧">
+        </figure>
+        <figure>
+          <figcaption><h3>元の写真に赤ペンの丸</h3><p>検索結果を押すと、元のプリントが開きます。見つけた言葉に赤い丸が付き、前後の文章も読めます。</p></figcaption>
+          <img src="assets/screenshots/03-photo.webp" width="792" height="1721" loading="lazy" alt="授業参観のお知らせの「持ち物」を赤丸で示した画面">
+        </figure>
+        <figure>
+          <figcaption><h3>ラベルで仕分け</h3><p>子どもの名前や用事ごとにラベルを作れます。プリントを箱に投げ入れるように仕分けます。</p></figcaption>
+          <img src="assets/screenshots/04-sort.webp" width="792" height="1721" loading="lazy" alt="たろう、はなこ、おうちのラベルが並ぶ仕分け画面">
+        </figure>
+        <figure>
+          <figcaption><h3>期限をカレンダーで確認</h3><p>予定を月ごとに見渡せます。期限を付けたプリントは、前日や当日の朝に通知でお知らせします。</p></figcaption>
+          <img src="assets/screenshots/05-calendar.webp" width="792" height="1721" loading="lazy" alt="期限がある日に印を付けた月間カレンダー">
+        </figure>
+        <figure>
+          <figcaption><h3>ラベルごとに家族と共有</h3><p>プラスでは、選んだラベルを家族とiCloudで共有できます。招待された方は無料で参加できます。</p></figcaption>
+          <img src="assets/screenshots/06-family.webp" width="792" height="1721" loading="lazy" alt="おうちのラベルに家族を招待する画面">
+        </figure>
+      </div>
+    </div>
+  </section>
+  <section class="help wrap">
+    <div>
+      <span class="kicker">SUPPORT</span>
+      <h2>使い方とお問い合わせ</h2>
+      <p>プリントの追加や検索、家族との共有、プラスのご利用方法をご案内します。</p>
+    </div>
+    <a href="support.html">サポートページ <span aria-hidden="true">→</span></a>
+  </section>
+</main>
+<footer class="wrap">
+  <a href="../index.html">© Tsubasa Studio</a>
+  <a href="../privacy.html">プライバシーポリシー →</a>
+</footer>
+<script>
+const gallery = document.getElementById('gallery');
+const controls = document.querySelector('.controls');
+const [prev, next] = controls.querySelectorAll('button');
+function updateButtons() {
+  prev.disabled = gallery.scrollLeft < 1;
+  next.disabled = gallery.scrollLeft + gallery.clientWidth >= gallery.scrollWidth - 1;
+}
+function move(direction) {
+  const [first, second] = gallery.children;
+  gallery.scrollBy({left: direction * (second.offsetLeft - first.offsetLeft)});
+}
+prev.addEventListener('click', () => move(-1));
+next.addEventListener('click', () => move(1));
+gallery.addEventListener('scroll', updateButtons, {passive: true});
+window.addEventListener('resize', updateButtons);
+controls.hidden = false;
+updateButtons();
+</script>
+</body>
+</html>
