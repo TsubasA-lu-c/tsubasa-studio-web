@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#f7f9fd">
+  <meta name="theme-color" content="#02040b">
   <title>Tsubasa Studio — iPhone Apps</title>
   <meta name="description" content="小さなアイデアを、iPhoneアプリに。Tsubasa Studioが手がけるiPhoneアプリを紹介します。">
   <link rel="icon" href="assets/showcase/mark.svg">
@@ -16,7 +16,11 @@
     <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
   </svg>
   <div class="opening">
-    <div class="silk" aria-hidden="true"></div>
+    <picture class="sky">
+      <source media="(max-aspect-ratio: 3/5)" srcset="assets/showcase/dawn-portrait.webp">
+      <img src="assets/showcase/dawn.webp" alt="" fetchpriority="high">
+    </picture>
+    <canvas class="stars" aria-hidden="true"></canvas>
     <header class="wrap">
       <nav aria-label="メイン">
         <a class="brand" href="#top"><img src="assets/showcase/mark.svg" width="44" height="34" alt="">Tsubasa Studio</a>
@@ -25,172 +29,160 @@
         <a class="contact" href="mailto:tsubasa.studio@icloud.com">Contact <svg><use href="#out"/></svg></a>
       </nav>
     </header>
-    <section class="hero wrap" aria-labelledby="studio-name">
-      <div class="intro">
-        <p class="eyebrow" lang="en">Independent iOS Studio</p>
-        <h1 id="studio-name" lang="en"><span>Tsubasa</span> <em>Studio<span>.</span></em></h1>
-        <p class="lead">小さなアイデアを、iPhoneアプリに。</p>
-        <a href="#apps" class="browse">アプリを見る <svg><use href="#arrow"/></svg></a>
-      </div>
-      <div class="showcase" role="region" aria-label="アプリのプレビュー" aria-roledescription="カルーセル">
-        <div class="stage">
-          <div class="phones">
-            <a class="slide" data-app="tabigaman" data-place="prev" href="tabi-gaman/" aria-label="旅するガマン貯金の紹介">
-              <span class="phone"><img src="assets/showcase/apps/tabigaman.webp" width="660" height="1433" alt=""></span>
-            </a>
-            <a class="slide" data-app="niji-calendar" data-place="front" href="niji-calendar/" aria-label="虹色カレンダーの紹介">
-              <span class="phone"><img src="assets/showcase/apps/niji-calendar.webp" width="607" height="1320" fetchpriority="high" alt=""></span>
-            </a>
-            <a class="slide" data-app="phototodo" data-place="next" href="phototodo/" aria-label="写真でToDoの紹介">
-              <span class="phone"><img src="assets/showcase/apps/phototodo.webp" width="660" height="1434" alt=""></span>
-            </a>
-          </div>
-        </div>
-        <div class="controls" hidden>
-          <button type="button" class="prev" aria-label="前のアプリ"><svg><use href="#arrow"/></svg></button>
-          <a class="featured" href="niji-calendar/" aria-live="polite" aria-atomic="true"><span>虹色カレンダー</span><svg><use href="#out"/></svg></a>
-          <button type="button" class="next" aria-label="次のアプリ"><svg><use href="#arrow"/></svg></button>
-        </div>
-      </div>
+    <section class="hero" aria-labelledby="studio-name">
+      <h1 id="studio-name" lang="en">
+        <span class="sr-only">Tsubasa Studio</span>
+        <svg aria-hidden="true" class="tsubasa" viewBox="0 0 734 96">
+          <defs>
+            <path id="letter-t" d="M0 4h80M40 4v88"/>
+            <path id="letter-s" d="M66 16C60 8 48 3 33 3 15 3 3 11 3 25c0 15 14 19 34 23 20 4 30 10 30 23S54 93 35 93C20 93 7 87 0 78"/>
+            <path id="letter-u" d="M3 4v51C3 79 15 93 37 93S71 79 71 55V4"/>
+            <path id="letter-a" d="M0 92 41 4h1l41 88M16 59h31"/>
+          </defs>
+          <use href="#letter-t" x="4"/>
+          <use href="#letter-s" x="116"/>
+          <use href="#letter-u" x="217"/>
+          <path d="M332 92V4h39c17 0 27 8 27 21 0 12-8 21-24 21h-42m42 0c19 0 29 8 29 23 0 14-11 23-31 23h-40"/>
+          <use href="#letter-a" x="435"/>
+          <use href="#letter-s" x="550"/>
+          <use href="#letter-a" x="647"/>
+        </svg>
+        <svg aria-hidden="true" class="studio" viewBox="0 0 579 96">
+          <use href="#letter-s" x="4"/>
+          <use href="#letter-t" x="102"/>
+          <use href="#letter-u" x="218"/>
+          <path d="M334 4h28c30 0 49 17 49 44s-19 44-49 44h-28ZM451 4v88"/>
+          <circle cx="530" cy="48" r="45"/>
+        </svg>
+      </h1>
+      <p class="lead">小さなアイデアを、iPhoneアプリに。</p>
     </section>
+    <a class="browse" href="#apps" aria-label="アプリを見る">
+      <span>Scroll</span><svg viewBox="0 0 20 36" aria-hidden="true"><path d="M10 0v34m-7-8 7 8 7-8"/></svg>
+    </a>
+    <button type="button" class="motion" aria-label="動きを止める" hidden>
+      <svg viewBox="0 0 20 20" aria-hidden="true"><path class="pause" d="M7 4v12m6-12v12"/><path class="play" d="m6 4 10 6-10 6Z"/></svg>
+    </button>
   </div>
 
   <main>
     <section class="apps wrap" id="apps" aria-labelledby="works-title">
-      <div class="heading">
-        <h2 id="works-title">Apps <sup>(08)</sup></h2>
-        <div class="modes" role="group" aria-label="表示形式" hidden>
-          <button type="button" data-mode="gallery" aria-pressed="true" aria-label="ギャラリー表示">
-            <svg viewBox="0 0 18 18" stroke="none" fill="currentColor"><path d="M1 1h7v7H1zm9 0h7v7h-7zM1 10h7v7H1zm9 0h7v7h-7z"/></svg>
-          </button>
-          <button type="button" data-mode="list" aria-pressed="false" aria-label="リスト表示">
-            <svg viewBox="0 0 18 18"><path d="M1 3h16M1 9h16M1 15h16"/></svg>
-          </button>
-        </div>
-      </div>
       <div class="works">
-        <article id="sofubi" style="--light:#f5e6db;--tone:#dda88e">
-          <a class="project" href="sofubi-techo/" aria-label="ソフビ手帳のアプリ紹介">
+        <h2 id="works-title">Apps <sup>08</sup></h2>
+        <article id="sofubi" style="--tone:#5277ee">
+          <h3><span class="number" aria-hidden="true">01</span>ソフビ手帳</h3>
+          <div class="panel" id="sofubi-panel">
             <div class="art" aria-hidden="true">
-              <span class="phone"><img loading="lazy" src="assets/showcase/apps/sofubi.webp" width="660" height="1434" alt=""></span>
+              <div class="orbit"></div>
+              <div class="device"><span class="phone"><img loading="lazy" src="assets/showcase/apps/sofubi.webp" width="660" height="1434" alt=""></span></div>
             </div>
-            <div class="info">
-              <p class="category">ソフビコレクション</p>
-              <h3>ソフビ手帳<svg><use href="#out"/></svg></h3>
-              <p class="description">写真、日記、デジタル棚でコレクションを記録。</p>
+            <p class="description">写真、日記、デジタル棚でコレクションを記録。</p>
+            <div class="links">
+              <a class="project" href="sofubi-techo/" aria-label="ソフビ手帳のアプリ紹介">アプリ紹介 <svg><use href="#arrow"/></svg></a>
+              <a href="https://apps.apple.com/jp/app/id6795497288" aria-label="App Storeでソフビ手帳を表示">App Store <svg><use href="#out"/></svg></a>
             </div>
-          </a>
-          <div class="links">
-            <a href="https://apps.apple.com/jp/app/id6795497288" aria-label="App Storeでソフビ手帳を表示">App Store <svg><use href="#out"/></svg></a>
           </div>
         </article>
-        <article id="kusuri" style="--light:#e5f2f2;--tone:#98d6ce">
-          <a class="project" href="kusuri-puzzle/" aria-label="おくすりパズルのアプリ紹介">
+        <article id="kusuri" style="--tone:#47bad7">
+          <h3><span class="number" aria-hidden="true">02</span>おくすりパズル</h3>
+          <div class="panel" id="kusuri-panel">
             <div class="art" aria-hidden="true">
-              <span class="phone"><img loading="lazy" src="assets/showcase/apps/kusuri.webp" width="660" height="1434" alt=""></span>
+              <div class="orbit"></div>
+              <div class="device"><span class="phone"><img loading="lazy" src="assets/showcase/apps/kusuri.webp" width="660" height="1434" alt=""></span></div>
             </div>
-            <div class="info">
-              <p class="category">服薬記録</p>
-              <h3>おくすりパズル<svg><use href="#out"/></svg></h3>
-              <p class="description">服薬記録をパズルで振り返る。</p>
+            <p class="description">服薬記録をパズルで振り返る。</p>
+            <div class="links">
+              <a class="project" href="kusuri-puzzle/" aria-label="おくすりパズルのアプリ紹介">アプリ紹介 <svg><use href="#arrow"/></svg></a>
+              <a href="https://apps.apple.com/jp/app/id6797041590" aria-label="App Storeでおくすりパズルを表示">App Store <svg><use href="#out"/></svg></a>
             </div>
-          </a>
-          <div class="links">
-            <a href="https://apps.apple.com/jp/app/id6797041590" aria-label="App Storeでおくすりパズルを表示">App Store <svg><use href="#out"/></svg></a>
           </div>
         </article>
-        <article id="doudemo" style="--light:#f3eefa;--tone:#c5b2ed">
-          <a class="project" href="doudemomemo/" aria-label="どうでもメモのアプリ紹介">
+        <article id="doudemo" style="--tone:#aa8af7">
+          <h3><span class="number" aria-hidden="true">03</span>どうでもメモ</h3>
+          <div class="panel" id="doudemo-panel">
             <div class="art" aria-hidden="true">
-              <span class="phone"><img loading="lazy" src="assets/showcase/apps/doudemo.webp" width="660" height="1434" alt=""></span>
+              <div class="orbit"></div>
+              <div class="device"><span class="phone"><img loading="lazy" src="assets/showcase/apps/doudemo.webp" width="660" height="1434" alt=""></span></div>
             </div>
-            <div class="info">
-              <p class="category">メモ</p>
-              <h3>どうでもメモ<svg><use href="#out"/></svg></h3>
-              <p class="description">保存すると読めなくなる、ロック式メモ。</p>
+            <p class="description">保存すると読めなくなる、ロック式メモ。</p>
+            <div class="links">
+              <a class="project" href="doudemomemo/" aria-label="どうでもメモのアプリ紹介">アプリ紹介 <svg><use href="#arrow"/></svg></a>
+              <a href="https://apps.apple.com/jp/app/id6797142266" aria-label="App Storeでどうでもメモを表示">App Store <svg><use href="#out"/></svg></a>
             </div>
-          </a>
-          <div class="links">
-            <a href="https://apps.apple.com/jp/app/id6797142266" aria-label="App Storeでどうでもメモを表示">App Store <svg><use href="#out"/></svg></a>
           </div>
         </article>
-        <article id="tabigaman" style="--light:#fbefda;--tone:#edc594">
-          <a class="project" href="tabi-gaman/" aria-label="旅するガマン貯金のアプリ紹介">
+        <article id="tabigaman" style="--tone:#f9a352">
+          <h3><span class="number" aria-hidden="true">04</span>旅するガマン貯金</h3>
+          <div class="panel" id="tabigaman-panel">
             <div class="art" aria-hidden="true">
-              <span class="phone"><img loading="lazy" src="assets/showcase/apps/tabigaman.webp" width="660" height="1434" alt=""></span>
+              <div class="orbit"></div>
+              <div class="device"><span class="phone"><img loading="lazy" src="assets/showcase/apps/tabigaman.webp" width="660" height="1434" alt=""></span></div>
             </div>
-            <div class="info">
-              <p class="category">我慢貯金</p>
-              <h3>旅するガマン貯金<svg><use href="#out"/></svg></h3>
-              <p class="description">我慢した分だけ、家族の車が旅行へ進む。</p>
+            <p class="description">我慢した分だけ、家族の車が旅行へ進む。</p>
+            <div class="links">
+              <a class="project" href="tabi-gaman/" aria-label="旅するガマン貯金のアプリ紹介">アプリ紹介 <svg><use href="#arrow"/></svg></a>
+              <a href="https://apps.apple.com/jp/app/id6831915369" aria-label="App Storeで旅するガマン貯金を表示">App Store <svg><use href="#out"/></svg></a>
+              <a href="tabi-gaman/support.html" aria-label="旅するガマン貯金のサポート">サポート</a>
             </div>
-          </a>
-          <div class="links">
-            <a href="https://apps.apple.com/jp/app/id6831915369" aria-label="App Storeで旅するガマン貯金を表示">App Store <svg><use href="#out"/></svg></a>
-            <a href="tabi-gaman/support.html" aria-label="旅するガマン貯金のサポート">サポート</a>
           </div>
         </article>
-        <article id="ashiato" style="--light:#faf1e1;--tone:#ddbe9a">
-          <a class="project" href="ashiato-nenpyo/" aria-label="あしあと年表のアプリ紹介">
+        <article id="ashiato" style="--tone:#e29f69">
+          <h3><span class="number" aria-hidden="true">05</span>あしあと年表</h3>
+          <div class="panel" id="ashiato-panel">
             <div class="art" aria-hidden="true">
-              <span class="phone"><img loading="lazy" src="assets/showcase/apps/ashiato.webp" width="660" height="1434" alt=""></span>
+              <div class="orbit"></div>
+              <div class="device"><span class="phone"><img loading="lazy" src="assets/showcase/apps/ashiato.webp" width="660" height="1434" alt=""></span></div>
             </div>
-            <div class="info">
-              <p class="category">年表</p>
-              <h3>あしあと年表<svg><use href="#out"/></svg></h3>
-              <p class="description">思い出を足あとの年表に。猫と歩いてふりかえる。</p>
+            <p class="description">思い出を足あとの年表に。猫と歩いてふりかえる。</p>
+            <div class="links">
+              <a class="project" href="ashiato-nenpyo/" aria-label="あしあと年表のアプリ紹介">アプリ紹介 <svg><use href="#arrow"/></svg></a>
+              <a href="https://apps.apple.com/jp/app/id6834721992" aria-label="App Storeであしあと年表を表示">App Store <svg><use href="#out"/></svg></a>
             </div>
-          </a>
-          <div class="links">
-            <a href="https://apps.apple.com/jp/app/id6834721992" aria-label="App Storeであしあと年表を表示">App Store <svg><use href="#out"/></svg></a>
           </div>
         </article>
-        <article id="kakuzatou" style="--light:#e7f3ec;--tone:#a9d1b6">
-          <a class="project" href="kakuzatou/" aria-label="角砂糖なんこ？のアプリ紹介">
+        <article id="kakuzatou" style="--tone:#57d5b1">
+          <h3><span class="number" aria-hidden="true">06</span>角砂糖なんこ？</h3>
+          <div class="panel" id="kakuzatou-panel">
             <div class="art" aria-hidden="true">
-              <span class="phone"><img loading="lazy" src="assets/showcase/apps/kakuzatou.webp" width="660" height="1434" alt=""></span>
+              <div class="orbit"></div>
+              <div class="device"><span class="phone"><img loading="lazy" src="assets/showcase/apps/kakuzatou.webp" width="660" height="1434" alt=""></span></div>
             </div>
-            <div class="info">
-              <p class="category">角砂糖で見るお遊びアプリ</p>
-              <h3>角砂糖なんこ？<svg><use href="#out"/></svg></h3>
-              <p class="description">成分表示から、糖質を角砂糖の山にして見てみよう。</p>
+            <p class="description">成分表示から、糖質を角砂糖の山にして見てみよう。</p>
+            <div class="links">
+              <a class="project" href="kakuzatou/" aria-label="角砂糖なんこ？のアプリ紹介">アプリ紹介 <svg><use href="#arrow"/></svg></a>
+              <a href="https://apps.apple.com/jp/app/id6835102359" aria-label="App Storeで角砂糖なんこ？を表示">App Store <svg><use href="#out"/></svg></a>
+              <a href="kakuzatou/support.html" aria-label="角砂糖なんこ？のサポート">サポート</a>
             </div>
-          </a>
-          <div class="links">
-            <a href="https://apps.apple.com/jp/app/id6835102359" aria-label="App Storeで角砂糖なんこ？を表示">App Store <svg><use href="#out"/></svg></a>
-            <a href="kakuzatou/support.html" aria-label="角砂糖なんこ？のサポート">サポート</a>
           </div>
         </article>
-        <article id="niji-calendar" style="--light:#f4edfb;--tone:#eabecb">
-          <a class="project" href="niji-calendar/" aria-label="虹色カレンダーのアプリ紹介">
+        <article id="niji-calendar" style="--tone:#e790cb">
+          <h3><span class="number" aria-hidden="true">07</span>虹色カレンダー</h3>
+          <div class="panel" id="niji-calendar-panel">
             <div class="art" aria-hidden="true">
-              <span class="phone"><img loading="lazy" src="assets/showcase/apps/niji-calendar.webp" width="660" height="1434" alt=""></span>
+              <div class="orbit"></div>
+              <div class="device"><span class="phone"><img loading="lazy" src="assets/showcase/apps/niji-calendar.webp" width="660" height="1434" alt=""></span></div>
             </div>
-            <div class="info">
-              <p class="category">色を楽しむ着せ替えカレンダー</p>
-              <h3>虹色カレンダー<svg><use href="#out"/></svg></h3>
-              <p class="description">カレンダーもスタンプも、好きな色でそろえよう。</p>
+            <p class="description">カレンダーもスタンプも、好きな色でそろえよう。</p>
+            <div class="links">
+              <a class="project" href="niji-calendar/" aria-label="虹色カレンダーのアプリ紹介">アプリ紹介 <svg><use href="#arrow"/></svg></a>
+              <a href="https://apps.apple.com/jp/app/id6837941926" aria-label="App Storeで虹色カレンダーを表示">App Store <svg><use href="#out"/></svg></a>
+              <a href="niji-calendar/support.html" aria-label="虹色カレンダーのサポート">サポート</a>
             </div>
-          </a>
-          <div class="links">
-            <a href="https://apps.apple.com/jp/app/id6837941926" aria-label="App Storeで虹色カレンダーを表示">App Store <svg><use href="#out"/></svg></a>
-            <a href="niji-calendar/support.html" aria-label="虹色カレンダーのサポート">サポート</a>
           </div>
         </article>
-        <article id="phototodo" style="--light:#e5f2ff;--tone:#93b9ff">
-          <a class="project" href="phototodo/" aria-label="写真でToDoのアプリ紹介">
+        <article id="phototodo" style="--tone:#5997fc">
+          <h3><span class="number" aria-hidden="true">08</span>写真でToDo</h3>
+          <div class="panel" id="phototodo-panel">
             <div class="art" aria-hidden="true">
-              <span class="phone"><img loading="lazy" src="assets/showcase/apps/phototodo.webp" width="660" height="1434" alt=""></span>
+              <div class="orbit"></div>
+              <div class="device"><span class="phone"><img loading="lazy" src="assets/showcase/apps/phototodo.webp" width="660" height="1434" alt=""></span></div>
             </div>
-            <div class="info">
-              <p class="category">プリントを文字で探すToDo</p>
-              <h3>写真でToDo<svg><use href="#out"/></svg></h3>
-              <p class="description">学校や職場のプリントを撮って、ToDoに。</p>
+            <p class="description">学校や職場のプリントを撮って、ToDoに。</p>
+            <div class="links">
+              <a class="project" href="phototodo/" aria-label="写真でToDoのアプリ紹介">アプリ紹介 <svg><use href="#arrow"/></svg></a>
+              <a href="https://apps.apple.com/jp/app/id6843620040" aria-label="App Storeで写真でToDoを表示">App Store <svg><use href="#out"/></svg></a>
+              <a href="phototodo/support.html" aria-label="写真でToDoのサポート">サポート</a>
             </div>
-          </a>
-          <div class="links">
-            <a href="https://apps.apple.com/jp/app/id6843620040" aria-label="App Storeで写真でToDoを表示">App Store <svg><use href="#out"/></svg></a>
-            <a href="phototodo/support.html" aria-label="写真でToDoのサポート">サポート</a>
           </div>
         </article>
       </div>
