@@ -75,114 +75,189 @@ apps.forEach((app, index) => {
   });
 });
 
-// A shallow field of foreground stars gives the static sky depth on scroll.
+// The still artwork is also the fallback for devices without WebGL.
 const canvas = document.querySelector('.stars');
-const context = canvas.getContext('2d');
 const opening = document.querySelector('.opening');
 const hero = document.querySelector('.hero');
+const replay = document.querySelector('.replay');
+const title = hero.querySelector('h1');
+const lead = hero.querySelector('.lead');
 const control = document.querySelector('.motion');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-let paused = false;
-let frame, width, height, horizon, stars, last = 0;
-let time = 0, mouseX = 0, mouseY = 0, x = 0, y = 0;
+const root = document.documentElement;
+let scene, frame, previous, loading, audio, score, finish;
+let elapsed = 0, paused = false;
+let x = 0, y = 0, mouseX = 0, mouseY = 0;
 
-function measure() {
-  width = canvas.clientWidth;
-  height = canvas.clientHeight;
-  horizon = opening.offsetHeight;
-  const ratio = Math.min(2, devicePixelRatio, Math.sqrt(4200000 / (width * height)));
-  canvas.width = width * ratio;
-  canvas.height = height * ratio;
-  context.setTransform(ratio, 0, 0, ratio, 0, 0);
-  stars = Array.from({length: Math.min(430, 65 + width * height / 5300)}, () => ({
-    x: Math.random(), y: Math.random(), depth: Math.random(), phase: Math.random() * 6.28
-  }));
-}
-
-function meteor(t) {
-  const p = (t % 8.5 - 1.25) / 1.65;
-  if (p < 0 || p > 1) return;
-  const left = Math.floor(t / 8.5) % 2 === 0;
-  const size = Math.min(width * .21, height * .37);
-  const start = width * (left ? .31 : .87);
-  const x = start - size * p;
-  const y = height * .115 + size * p * .49;
-  const tail = context.createLinearGradient(x, y, x + size * .55, y - size * .27);
-  tail.addColorStop(0, '#fff');
-  tail.addColorStop(.07, '#ceebffb0');
-  tail.addColorStop(1, '#89bfff00');
-  context.globalAlpha = Math.sin(p * Math.PI);
-  context.strokeStyle = tail;
-  context.lineWidth = 1.2;
-  context.beginPath();
-  context.moveTo(x,y);
-  context.lineTo(x + size * .55,y - size * .27);
-  context.stroke();
+function compose() {
+  const height = canvas.clientHeight;
+  const scroll = Math.max(0, Math.min(1, scrollY/opening.offsetHeight));
+  const art = works.querySelector('.panel:not([hidden]) .art');
+  const target = {x:-.8, y:-.85, radius:.24};
+  if (art && scroll) {
+    const box = art.getBoundingClientRect();
+    target.x = (box.left + box.width/2 - canvas.clientWidth/2)/height;
+    target.y = (height/2 - box.top - box.height/2)/height + (1-scroll);
+    target.radius = Math.min(box.width*.425,box.height*.40)/height;
+  }
+  hero.style.opacity = Math.min(1,Math.max(0,1-scroll*2.5));
+  hero.style.translate = '0 ' + scroll*110 + 'px';
+  const intro = Math.min(1,Math.max(0,(elapsed-1.04)/1.65));
+  title.style.opacity = 1-(1-intro)**3;
+  title.style.transform = 'scale(' + (1 + .14*(1-intro)**3) + ')';
+  lead.style.opacity = Math.min(1,Math.max(0,(elapsed-2.10)/.97));
+  scene.draw(elapsed,scroll,target,x,y);
 }
 
 function render(now) {
   frame = requestAnimationFrame(render);
-  if (now - last < 1000/40) return;
-  time += Math.min(now - last, 60) / 1000;
-  last = now;
-  x += (mouseX - x) * .09;
-  y += (mouseY - y) * .09;
-  const scroll = Math.max(scrollY, 0);
-  context.clearRect(0, 0, width, height);
-  context.fillStyle = '#cde0ff';
-  for (const star of stars) {
-    const {depth, phase} = star;
-    const sx = (star.x * width + time * (1 + depth * 4) + x * depth + width) % width;
-    const sy = (star.y * height - scroll * (.12 + depth * .46) + y * depth + height * 4) % height;
-    // Mask the solid planet and reduce the brightness behind the app list.
-    const v = (sy + scroll) / horizon;
-    if (v > .64 && v < 1) continue;
-    const alpha = .56 + .43 * Math.sin(time * (1 + depth) + phase);
-    context.globalAlpha = alpha * (v >= 1 ? .45 : .96);
-    context.beginPath();
-    context.arc(sx, sy, .38 + .92 * depth ** 3, 0, Math.PI * 2);
-    context.fill();
-  }
-  if (!scroll) meteor(time);
+  const dt = (now-previous)/1000;
+  if (dt < (elapsed < 4 || scrollY > 0 && scrollY < opening.offsetHeight ? 1/65 : 1/32)) return;
+  previous = now;
+  elapsed += Math.min(dt,.25);
+  x += (mouseX-x)*.08;
+  y += (mouseY-y)*.08;
+  compose();
 }
 
 function syncMotion() {
   cancelAnimationFrame(frame);
   const stopped = reduced.matches || paused;
-  document.documentElement.classList.toggle('paused', stopped);
+  if (stopped || !scene || document.hidden) stopMusic();
+  replay.hidden = !scene || reduced.matches || !window.AudioContext;
+  root.classList.toggle('paused',stopped);
   control.hidden = reduced.matches;
-  control.setAttribute('aria-label', paused ? '動きを再生する' : '動きを止める');
-  if (stopped) {
-    context.clearRect(0, 0, width, height);
-  } else if (!document.hidden) {
+  control.setAttribute('aria-label',paused ? '動きを再生する' : '動きを止める');
+  if (reduced.matches || !scene) {
+    root.classList.remove('cinema');
+    hero.removeAttribute('style');
+    title.removeAttribute('style');
+    lead.removeAttribute('style');
+    return;
+  }
+  root.classList.add('cinema');
+  compose();
+  if (!stopped && !document.hidden) {
+    previous = performance.now();
     frame = requestAnimationFrame(render);
   }
-  updateHero();
 }
 
-function updateHero() {
-  const progress = paused || reduced.matches ? 0 : Math.min(1, Math.max(scrollY, 0) / horizon);
-  hero.style.opacity = Math.max(0, 1 - progress * 2.45);
-  hero.style.translate = '0 ' + progress * 90 + 'px';
-}
-
-if (context) {
-  measure();
-  syncMotion();
-  control.addEventListener('click', () => {
-    paused = !paused;
+async function start() {
+  if (loading || scene || reduced.matches || typeof Sunrise === 'undefined') return;
+  loading = true;
+  const enter = !scrollY && !location.hash && performance.now() < 1000;
+  if (enter) root.classList.add('waiting');
+  const timeout = setTimeout(() => root.classList.remove('waiting'),1200);
+  try {
+    scene = await Sunrise.load(canvas);
+    if (!root.classList.contains('waiting') || scrollY || paused) elapsed = 4;
+  } catch {
+    scene = null;
+  } finally {
+    loading = false;
+    clearTimeout(timeout);
+    root.classList.remove('waiting');
     syncMotion();
-  });
-  reduced.addEventListener('change', syncMotion);
-  document.addEventListener('visibilitychange', syncMotion);
-  window.addEventListener('resize', () => {
-    measure();
-    updateHero();
-  });
-  window.addEventListener('scroll', updateHero, {passive:true});
-  window.addEventListener('pointermove', event => {
-    if (event.pointerType !== 'mouse') return;
-    mouseX = (event.clientX / width - .5) * 54;
-    mouseY = (event.clientY / height - .5) * 40;
-  });
+  }
 }
+
+// A short, opt-in score. The second chord blooms as the sun crosses the limb.
+function sunriseTheme(context, start) {
+  const output = context.createGain();
+  output.connect(context.destination);
+  function tone(frequency, when, attack, release, volume, balance) {
+    const osc = context.createOscillator();
+    const envelope = context.createGain();
+    const pan = context.createStereoPanner();
+    osc.frequency.value = frequency;
+    pan.pan.value = balance;
+    osc.connect(envelope).connect(pan).connect(output);
+    const t = start + when;
+    envelope.gain.setValueAtTime(0,t);
+    envelope.gain.linearRampToValueAtTime(volume,t+attack);
+    envelope.gain.exponentialRampToValueAtTime(.00001,t+attack+release);
+    osc.start(t);
+    osc.stop(t+attack+release);
+  }
+  // Gmaj9 to Dadd9, with gently detuned stereo pairs.
+  [98,146.83,220,246.94,369.99,440].forEach((hz,i) => {
+    tone(hz,.03*i,1.29,3.2,.062/(1+i*.42),-.55);
+    tone(hz*1.003,.03*i,1.48,3.5,.06/(1+i*.42),.55);
+  });
+  [73.42,110,146.83,220,293.66,329.63,369.99,554.37].forEach((hz,i) => {
+    tone(hz,1.33,1.15,4.4,.088/(1+i*.39),-.48);
+    tone(hz*.997,1.53,1.13,4.6,.081/(1+i*.39),.48);
+  });
+  for (const [at,hz] of [[.17,440],[.79,659.25],[1.72,880],[2.94,739.99],[3.56,587.33]]) {
+    tone(hz,at,.022,3.6,.093,-.16);
+    tone(hz*2.002,at,.015,1.6,.016,.15);
+    tone(hz*.999,at+.27,.14,3.4,.028,.68);
+    tone(hz*.5,at,.1,3.95,.037,.14);
+  }
+  return output;
+}
+
+function stopMusic() {
+  if (!score) return;
+  clearTimeout(finish);
+  const output = score;
+  output.gain.setTargetAtTime(0,audio.currentTime,.02);
+  setTimeout(() => output.disconnect(),150);
+  score = null;
+  replay.classList.remove('playing');
+  replay.querySelector('span').textContent = '音付きで再生';
+}
+
+replay.addEventListener('click', async () => {
+  if (score) return stopMusic();
+  if (!scene || reduced.matches) return;
+  try {
+    audio ??= new AudioContext();
+    await audio.resume();
+    if (score || document.hidden || reduced.matches || !scene) return;
+    score = sunriseTheme(audio,audio.currentTime);
+    finish = setTimeout(stopMusic,7600);
+    replay.classList.add('playing');
+    replay.querySelector('span').textContent = '消音';
+  } catch {
+    stopMusic();
+    replay.hidden = true;
+  }
+  elapsed = 0;
+  paused = false;
+  window.scrollTo({top:0,behavior:'instant'});
+  syncMotion();
+});
+
+control.addEventListener('click', () => {
+  paused = !paused;
+  if (paused) elapsed = Math.max(elapsed,4);
+  syncMotion();
+});
+reduced.addEventListener('change', () => {
+  syncMotion();
+  start();
+});
+canvas.addEventListener('webglcontextlost', event => {
+  event.preventDefault();
+  scene = null;
+  syncMotion();
+});
+canvas.addEventListener('webglcontextrestored', start);
+document.addEventListener('visibilitychange', syncMotion);
+window.addEventListener('resize', () => {
+  if (!scene) return;
+  scene.resize();
+  syncMotion();
+});
+window.addEventListener('scroll', () => {
+  if (paused && scene && !reduced.matches) compose();
+}, {passive:true});
+window.addEventListener('pointermove', event => {
+  if (event.pointerType !== 'mouse') return;
+  mouseX = event.clientX/innerWidth-.5;
+  mouseY = event.clientY/innerHeight-.5;
+});
+syncMotion();
+start();

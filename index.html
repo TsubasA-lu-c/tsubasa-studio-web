@@ -7,7 +7,10 @@
   <title>Tsubasa Studio — iPhone Apps</title>
   <meta name="description" content="小さなアイデアを、iPhoneアプリに。Tsubasa Studioが手がけるiPhoneアプリを紹介します。">
   <link rel="icon" href="assets/showcase/mark.svg">
+  <link id="earth-map" rel="preload" as="image" href="assets/showcase/earth.webp" media="(prefers-reduced-motion: no-preference)">
+  <link id="city-map" rel="preload" as="image" href="assets/showcase/cities.webp" media="(prefers-reduced-motion: no-preference)">
   <link rel="stylesheet" href="assets/showcase/site.css">
+  <script defer src="assets/showcase/sunrise.js"></script>
   <script defer src="assets/showcase/site.js"></script>
 </head>
 <body id="top">
@@ -60,6 +63,12 @@
     <a class="browse" href="#apps" aria-label="アプリを見る">
       <span>Scroll</span><svg viewBox="0 0 20 36" aria-hidden="true"><path d="M10 0v34m-7-8 7 8 7-8"/></svg>
     </a>
+    <button type="button" class="replay" hidden>
+      <svg viewBox="0 0 21 20" aria-hidden="true">
+        <path d="M2 7v6"/><path d="M6 3v14"/><path d="M10 6v8"/><path d="M14 1v18"/><path d="M18 6v8"/>
+      </svg>
+      <span>音付きで再生</span>
+    </button>
     <button type="button" class="motion" aria-label="動きを止める" hidden>
       <svg viewBox="0 0 20 20" aria-hidden="true"><path class="pause" d="M7 4v12m6-12v12"/><path class="play" d="m6 4 10 6-10 6Z"/></svg>
     </button>
@@ -206,6 +215,7 @@
         <a href="privacy.html">プライバシーポリシー</a>
         <a href="#top" class="back">Back to top <svg><use href="#arrow"/></svg></a>
       </div>
+      <small>Earth imagery · <a href="https://svs.gsfc.nasa.gov/3615/">NASA/GSFC</a> · <a href="https://science.nasa.gov/earth/earth-observatory/earth-at-night/maps/">NASA Earth Observatory</a></small>
       <small>Apple and the Apple logo are trademarks of Apple Inc., registered in the U.S. and other countries. App Store is a service mark of Apple Inc.</small>
     </div>
   </footer>
